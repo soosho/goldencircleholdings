@@ -1,65 +1,83 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
+import PropertyGrid from "@/components/PropertyGrid";
+import Stats from "@/components/Stats";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+      <PropertyGrid />
+      <Stats />
+
+      {/* Featured Video Section Mockup */}
+      <section className="py-20 bg-background px-4 md:px-10 border-t border-border">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-2xl group cursor-pointer">
+              <img
+                src="/images/3733-W-133rd-St.png"
+                alt="Property Tour"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <div className="w-20 h-20 bg-primary/90 rounded-full flex items-center justify-center text-white pl-1 shadow-glow group-hover:scale-110 transition-transform">
+                  <svg className="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 className="text-primary font-bold tracking-widest text-sm uppercase mb-3">Featured Property</h3>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">Virtual Tour: <span className="text-primary italic">3733 W 133rd St</span></h2>
+              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                Take a closer look at our latest renovation project. We've transformed this property from the ground up, ensuring every detail meets our high standards of quality and design.
+              </p>
+              <ul className="space-y-4 mb-10">
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-primary rounded-full"></span>
+                  <span className="font-medium text-white">Complete Interior Modernization</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-primary rounded-full"></span>
+                  <span className="font-medium text-white">Enhanced Energy Efficiency</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-2 h-2 bg-primary rounded-full"></span>
+                  <span className="font-medium text-white">Premium Curated Finishes</span>
+                </li>
+              </ul>
+              <button className="bg-primary text-primary-foreground font-bold px-8 py-4 rounded-full hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/20">
+                Take A Tour Now!
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects in Progress Grid */}
+      <section className="py-20 bg-secondary/30 px-4 md:px-10">
+        <div className="container mx-auto text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4">Current <span className="text-primary italic">Renovations</span></h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Transparency is key to our investor relationships. Watch as we transform these properties in real-time.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 container mx-auto">
+          {[
+            { name: "Shadeland Ave", img: "/images/12005-Shadeland.png" },
+            { name: "Gallup Ave", img: "/images/Gallup-Ave.png" },
+            { name: "Mountview Ave", img: "/images/Mountview-Ave.png" }
+          ].map((project, i) => (
+            <div key={i} className="group relative overflow-hidden rounded-2xl aspect-video shadow-lg">
+              <img src={project.img} alt={project.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+                <h4 className="text-xl font-bold text-white">{project.name}</h4>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
